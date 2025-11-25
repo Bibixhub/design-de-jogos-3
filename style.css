@@ -1,0 +1,455 @@
+/* Definição das variáveis de cores pastel (Tema Padrão) */
+:root {
+    /* Cores pastel ajustadas para harmonizar com a imagem do cabeçalho */
+    --rosa-pastel: #FFC0CB; /* Pink claro */
+    --roxo-pastel: #C1A6E0; /* Roxo pastel mais vibrante */
+    --fundo-suave: #FBFBFB; /* Fundo geral do body, quase branco */
+    --texto-escuro: #333333; 
+    --gradiente-hero: linear-gradient(135deg, var(--roxo-pastel) 0%, var(--rosa-pastel) 100%);
+    --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.15); 
+}
+
+/* --- TEMA TLOU (Natureza e Sobrevivência) --- */
+/* Este tema permanece igual, com seu próprio fundo */
+.tlou-theme {
+    --tlou-green-escuro: #384236; 
+    --tlou-green-acento: #4E6C5D; 
+    --tlou-brown-escuro: #7A6046; 
+    --tlou-terra-clara: #B8A28E; 
+    --tlou-cinza-claro: #F0F5F0; 
+
+    --rosa-pastel: var(--tlou-brown-escuro);
+    --roxo-pastel: var(--tlou-green-escuro);
+    --fundo-suave: var(--tlou-cinza-claro); 
+    --texto-escuro: #2D3A2F; 
+    --gradiente-hero: linear-gradient(135deg, var(--tlou-green-escuro) 0%, var(--tlou-green-acento) 100%);
+    
+    background-image: url('thl3.jpg'); 
+    background-size: cover; 
+    background-position: center top; 
+    background-attachment: fixed; 
+    background-color: #1a1a1a; 
+}
+
+/* Fundo Semi-Transparente para Legibilidade no Tema TLOU */
+.tlou-theme main,
+.tlou-theme header,
+.tlou-theme footer {
+    background-color: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(2px); 
+}
+.tlou-theme header, .tlou-theme footer {
+    background-color: rgba(56, 66, 54, 0.9); 
+}
+.tlou-theme .hero {
+     background: linear-gradient(135deg, rgba(56, 66, 54, 0.9) 0%, rgba(78, 108, 93, 0.9) 100%);
+}
+.tlou-theme .brilho-logo {
+    animation: none; 
+    color: white; 
+    text-shadow: none;
+}
+.tlou-theme .btn-saiba-mais {
+    background-color: var(--rosa-pastel);
+}
+.tlou-theme .jogo-card {
+    border-top: 5px solid var(--tlou-terra-clara);
+}
+.tlou-theme .jogo-detalhe-conteudo {
+    background-color: var(--tlou-cinza-claro); 
+    border: 5px solid var(--tlou-brown-escuro);
+}
+/* ------------------------------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fundo-suave); /* Fundo geral do site */
+    color: var(--texto-escuro);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.5s ease; 
+}
+
+/* --- Cabeçalho e Navegação --- */
+header {
+    /* A imagem de fundo principal AGORA ESTÁ AQUI */
+    background-image: url('AO1.jpg'); /* Sua imagem da garota */
+    background-size: auto 100%; /* Ajusta a largura para que a altura da imagem preencha o header */
+    background-position: center center; /* Centraliza a imagem horizontal e verticalmente */
+    background-repeat: no-repeat; /* Garante que a imagem não se repita */
+    background-color: var(--roxo-pastel); /* Cor de fallback e base para sobreposição */
+    
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.5s ease; 
+    position: relative; /* Para z-index e outros elementos */
+    z-index: 10; /* Garante que fique acima de outros elementos */
+    min-height: 100px; /* Altura mínima para a imagem aparecer bem */
+}
+
+/* Camada semi-transparente sobre a imagem de fundo do header */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(193, 166, 224, 0.7); /* Uma versão semi-transparente de roxo-pastel */
+    z-index: -1; /* Fica atrás do conteúdo do header */
+    transition: background-color 0.5s ease;
+}
+
+
+/* Garante que o conteúdo (main, hero, footer) tenha um fundo semitransparente sobre o body color */
+main {
+    background-color: rgba(255, 255, 255, 0.9); /* Fundo branco semi-transparente para o main */
+    backdrop-filter: blur(2px); /* Adiciona um leve desfoque ao fundo */
+}
+footer {
+    background-color: var(--roxo-pastel); /* Fundo do footer normal, mas com a cor pastel ajustada */
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    transition: background-color 0.5s ease;
+}
+
+.hero {
+    background: var(--gradiente-hero); /* O gradiente do hero usa as novas variáveis pastel */
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+    transition: background 0.5s ease; 
+}
+
+.logo {
+    font-size: 2.5em; 
+    color: white;
+    display: flex;
+    align-items: center; 
+    position: relative; /* Para garantir que o logo fique acima do pseudo-elemento */
+    z-index: 2;
+}
+
+/* --- EFEITO DE BRILHO --- */
+@keyframes brilho-rosa {
+    0% {
+        color: white; 
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        color: var(--rosa-pastel); 
+        text-shadow: 0 0 10px var(--rosa-pastel);
+    }
+    100% {
+        color: white; 
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+}
+
+.brilho-logo {
+    animation: brilho-rosa 2.5s infinite alternate; 
+    font-weight: bold;
+    margin-left: 10px;
+    letter-spacing: 1px;
+    font-size: 0.75em; 
+    position: relative; /* Para garantir que o brilho fique acima do pseudo-elemento */
+    z-index: 2;
+}
+/* ------------------------------------- */
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    position: relative; /* Para garantir que a nav fique acima do pseudo-elemento */
+    z-index: 2;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 15px;
+    margin: 0 5px;
+    display: block;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    position: relative;
+    font-weight: 500;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Restante do CSS permanece o mesmo (hero h1, p, btn-cta, jogos-destaques, cards, modal, media queries) */
+
+.hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero p {
+    font-size: 1.4em;
+    margin-bottom: 30px;
+}
+
+.btn-cta {
+    display: inline-block;
+    background-color: white;
+    color: var(--roxo-pastel);
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.jogos-destaques {
+    text-align: center;
+    padding: 20px 5%;
+    max-width: 1400px; 
+    margin: auto;
+}
+
+.jogos-destaques h2 {
+    color: var(--roxo-pastel);
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.5s ease;
+}
+
+.jogos-destaques h2 i {
+    color: var(--rosa-pastel);
+    margin-right: 15px;
+    transition: color 0.5s ease;
+}
+
+.jogos-destaques .brilho-logo {
+    animation: brilho-rosa 2.5s infinite alternate; 
+    font-weight: bold;
+    font-size: 1em; 
+    letter-spacing: 2px;
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.jogo-card {
+    background-color: white;
+    width: 280px; 
+    height: 400px; 
+    padding: 0; 
+    border-radius: 10px;
+    box-shadow: var(--sombra-card);
+    text-align: center;
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s;
+    border-top: 5px solid var(--rosa-pastel);
+    cursor: pointer;
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    position: relative; 
+    transition: border-top-color 0.5s ease;
+}
+
+.jogo-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card-bg {
+    width: 100%;
+    height: 100%; 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    position: absolute; 
+    top: 0;
+    left: 0;
+    z-index: 1; 
+    opacity: 0.8; 
+    transition: opacity 0.3s ease-in-out;
+}
+
+.jogo-card:hover .card-bg {
+    opacity: 1; 
+}
+
+.card-content {
+    position: relative; 
+    z-index: 2; 
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    padding: 15px; 
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+    color: var(--texto-escuro);
+    border-radius: 0 0 10px 10px; 
+}
+
+.card-icon {
+    font-size: 2.5em;
+    color: var(--roxo-pastel);
+    margin-bottom: 5px;
+    margin-top: auto; 
+    transition: color 0.5s ease;
+}
+
+.jogo-card h3 {
+    color: var(--roxo-pastel);
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-size: 1.5em;
+    transition: color 0.5s ease;
+}
+
+.jogo-card p {
+    font-size: 0.9em; 
+    color: var(--texto-escuro);
+    margin-bottom: 15px;
+}
+
+.btn-saiba-mais {
+    background-color: var(--rosa-pastel);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+.btn-saiba-mais:hover {
+    background-color: #FF87A6; 
+}
+
+/* --- Estilos para o Modal de Detalhes (TLOU) --- */
+.jogo-detalhe-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none; 
+    opacity: 0; 
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: opacity 0.5s ease;
+}
+
+.jogo-detalhe-conteudo {
+    background-color: white;
+    padding: 40px;
+    max-width: 800px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    color: var(--texto-escuro); 
+    transition: all 0.5s ease;
+}
+
+.tlou-theme .jogo-detalhe-conteudo {
+    background-color: var(--tlou-cinza-claro); 
+    border: 5px solid var(--tlou-brown-escuro);
+}
+
+.jogo-detalhe-conteudo h2 {
+    color: var(--roxo-pastel); 
+    font-size: 2em;
+    border-bottom: 2px solid var(--rosa-pastel);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.jogo-detalhe-conteudo h3 {
+    color: var(--roxo-pastel);
+    margin-top: 20px;
+    font-size: 1.5em;
+}
+
+.jogo-detalhe-conteudo ul {
+    list-style-type: '🌿 '; 
+    padding-left: 20px;
+}
+
+.jogo-detalhe-conteudo ul li {
+    margin-bottom: 5px;
+}
+
+.btn-fechar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--rosa-pastel);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.btn-fechar:hover {
+    background-color: var(--roxo-pastel);
+}
+
+/* --- Media Query para Responsividade --- */
+@media (max-width: 1200px) {
+    .jogos-destaques {
+        max-width: 1000px; 
+    }
+    .jogo-card {
+        width: 300px; 
+    }
+}
+@media (max-width: 650px) {
+    .jogo-card {
+        width: 80%; 
+    }
+    .hero h1 {
+        font-size: 2.5em;
+    }
+    header {
+        flex-direction: column;
+        background-size: cover; /* Em telas menores, cobrir o header é melhor */
+        background-position: center;
+    }
+    header::before {
+        background-color: rgba(193, 166, 224, 0.8); /* Um pouco mais opaco em mobile */
+    }
+}
